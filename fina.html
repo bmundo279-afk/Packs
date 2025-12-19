@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Error de carga</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9800, #2196f3, #ffeb3b);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .box {
+        background: rgba(255,255,255,0.95);
+        border-radius: 20px;
+        padding: 30px 20px;
+        width: 90%;
+        max-width: 380px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .error-text {
+        color: #d32f2f;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .error-x {
+        font-size: 70px;
+        color: #d32f2f;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="error-text">
+        No pudimos procesar tu carga<br>
+        Intentá con otro medio de pago
+    </div>
+
+    <div class="error-x">✖</div>
+</div>
+
+<!-- SONIDO -->
+<audio id="errorSound">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+</audio>
+
+<script>
+    // Reproducir sonido
+    const sound = document.getElementById("errorSound");
+    sound.play().catch(() => {});
+
+    // Vibración (si el dispositivo lo permite)
+    if (navigator.vibrate) {
+        navigator.vibrate([300, 200, 300, 200, 400]);
+    }
+
+    // Redirección luego de 9 segundos
+    setTimeout(() => {
+        window.location.href = "index.html"; // 👈 cambiá el destino si querés
+    }, 9000);
+</script>
+
+</body>
+</html>
